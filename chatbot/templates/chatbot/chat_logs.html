@@ -1,0 +1,26 @@
+{% extends 'chatbot/base.html' %}
+{% block title %}Chat Logs{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h1 class="h3 mb-4">Chat Logs</h1>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>User Message</th><th>Bot Response</th><th>Matched Keyword</th><th>Date</th></tr></thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log.user_message }}</td>
+                        <td>{{ log.bot_response }}</td>
+                        <td>{{ log.matched_keyword|default:'No match' }}</td>
+                        <td>{{ log.created_at }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No chat logs available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+ <div class="card shadow-sm border-0 chatbot-card">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <span>Chat Assistant</span>
+        <span class="badge text-bg-light">Online</span>
+    </div>
+    <div class="card-body chatbot-body" id="chatMessages">
+        <div class="message bot-message">Hello, welcome to TTSET GLOBAL LTD. Ask me about our services, training, location, or contacts.</div>
+    </div>
+    <div class="card-footer bg-white">
+<form id="chatForm" class="d-flex gap-2">
+    {% csrf_token %}
+            <input type="text" id="userMessage" class="form-control" placeholder="Type your message here..." required>
+            <button type="submit" class="btn btn-success">Send</button>
+        </form>
+    </div>
+</div>

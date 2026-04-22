@@ -1,0 +1,25 @@
+{% extends 'chatbot/base.html' %}
+{% block title %}Bot Settings{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Bot Settings</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Welcome Message</label>
+                        {{ form.welcome_message }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Fallback Message</label>
+                        {{ form.fallback_message }}
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

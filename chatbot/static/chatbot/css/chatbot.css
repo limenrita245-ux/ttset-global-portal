@@ -1,0 +1,27 @@
+.chatbot-card {
+    min-height: 520px;
+}
+
+.chatbot-body {
+    height: 420px;
+    overflow-y: auto;
+    background: #f9fbfd;
+}
+
+.message {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 1rem;
+}
+
+.user-message {
+    background: #198754;
+    color: #fff;
+    margin-left: auto;
+}
+
+.bot-message {
+    background: #e9ecef;
+    color: #212529;
+}
