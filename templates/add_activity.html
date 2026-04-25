@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Add Activity | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="form-card">
+    <p class="eyebrow">New Activity</p>
+    <h1>Add Company Activity</h1>
+    <p class="lead">Log a new task, event, or activity for the team.</p>
+    <form method="post" class="auth-form">
+        <label>Title
+            <input type="text" name="title" placeholder="e.g. Quarterly Team Meeting" required>
+        </label>
+        <label>Description
+            <textarea name="description" rows="4" placeholder="Provide details about this activity..." style="resize: vertical;"></textarea>
+        </label>
+        <label>Activity Type
+            <select name="activity_type" required>
+                <option value="">Select type</option>
+                <option value="task">Task</option>
+                <option value="event">Event</option>
+                <option value="log">Log</option>
+            </select>
+        </label>
+        <div class="button-row">
+            <button class="btn btn-primary" type="submit">Add Activity</button>
+            <a class="btn btn-secondary" href="{{ url_for('list_activities') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

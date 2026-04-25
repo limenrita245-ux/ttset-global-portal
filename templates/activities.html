@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Company Activities | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Company Activities</p>
+        <h1>Activities & Tasks</h1>
+        <p class="lead">View and manage company activities, tasks, and logs.</p>
+    </div>
+    <div class="button-row">
+        <a class="btn btn-primary" href="{{ url_for('add_activity') }}">+ Add New Activity</a>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Activity Feed</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for activity in activities %}
+                <tr>
+                    <td>{{ activity.id }}</td>
+                    <td>{{ activity.title }}</td>
+<td><span class="pill" style="{% if activity.activity_type == 'event' %}background: #dbeafe; color: #1e40af;{% elif activity.activity_type == 'task' %}background: #fef3c7; color: #92400e;{% else %}background: #f3e8ff; color: #7c3aed;{% endif %}">{{ activity.activity_type|title }}</span></td>
+                    <td><span class="pill {% if activity.status == 'completed' %}pill-success{% else %}pill-warning{% endif %}">{{ activity.status|title }}</span></td>
+                    <td>{{ activity.assigned_name or 'Unassigned' }}</td>
+                    <td>{{ activity.created_at[:10] }}</td>
+                    <td class="actions">
+                        {% if activity.status == 'pending' and (session.role == 'admin' or activity.user_id == g.user.id) %}
+                            <form method="post" action="{{ url_for('complete_activity', activity_id=activity.id) }}" style="display: inline;">
+                                <button type="submit" class="btn btn-primary" style="font-size: 0.85rem; padding: 4px 8px;">Complete</button>
+                            </form>
+                        {% else %}
+                            <span class="muted" style="font-size: 0.85rem;">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+@echo off
+echo Installing deps directly...
+py -m pip install flask python-dotenv
+echo Starting Flask app...
+py app.py
+pause

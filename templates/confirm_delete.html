@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Confirm Delete | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="form-card">
+    <p class="eyebrow">Staff Management</p>
+    <h1>Confirm Staff Deletion</h1>
+    <p class="lead">Are you sure you want to delete this staff member?</p>
+    <div class="note-card">
+        <h3>{{ user.full_name }}</h3>
+        <p><strong>Username:</strong> @{{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Department:</strong> {{ user.department }}</p>
+        <p><strong>Role:</strong> {{ user.role|capitalize }}</p>
+        <p class="muted"><em>This action cannot be undone and will permanently remove the account.</em></p>
+    </div>
+    <form method="post" class="button-row" style="justify-content: flex-start; gap: 12px;">
+        <button class="btn" style="background: var(--danger-bg); color: var(--danger-text); border: 1px solid currentColor;">Delete Staff Member</button>
+        <a class="btn btn-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+    </form>
+</div>
+{% endblock %}

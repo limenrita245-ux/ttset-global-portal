@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Edit Staff Member | TTSET GLOBAL LTD{% endblock %}
+{% block content %}
+<div class="form-card">
+    <p class="eyebrow">Staff Management</p>
+    <h1>Edit Staff Member</h1>
+    <p class="lead">Update details for <strong>{{ user.full_name }}</strong></p>
+    <form method="post" class="auth-form">
+        <label>ID (read-only)
+            <input type="text" value="{{ user.id }}" readonly>
+        </label>
+        <label>Username
+            <input type="text" name="username" value="{{ user.username }}" required>
+        </label>
+        <label>Email
+            <input type="email" name="email" value="{{ user.email }}" required>
+        </label>
+        <label>Full Name
+            <input type="text" name="full_name" value="{{ user.full_name }}" required>
+        </label>
+        <label>Department
+            <input type="text" name="department" value="{{ user.department }}" required>
+        </label>
+        <label>Role
+            <select name="role" required>
+                <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                <option value="worker" {% if user.role == 'worker' %}selected{% endif %}>Worker</option>
+            </select>
+        </label>
+        <div class="button-row">
+            <button class="btn btn-primary" type="submit">Update Staff Member</button>
+            <a class="btn btn-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        </div>
+    </form>
+    <div class="note-card" style="margin-top: 24px;">
+        <strong>Note:</strong> Password cannot be changed here. Contact system owner for password resets.
+    </div>
+</div>
+{% endblock %}
